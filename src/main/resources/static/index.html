@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Course Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>🎓 University Course Manager</h1>
+  </header>
+
+  <main>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Add / Edit Form -->
+    <section class="card">
+      <h2 id="form-title">Add New Course</h2>
+      <form id="course-form">
+        <input type="hidden" id="courseId" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="title">Title</label>
+            <input type="text" id="title" placeholder="e.g. Java Basics" required />
+          </div>
+          <div class="field">
+            <label for="duration">Duration (hrs)</label>
+            <input type="number" id="duration" placeholder="e.g. 60" min="1" required />
+          </div>
+          <div class="field">
+            <label for="fee">Fee (₹)</label>
+            <input type="number" id="fee" placeholder="e.g. 1500" min="1" step="0.01" required />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn btn-primary">Add Course</button>
+          <button type="button" id="cancel-btn" class="btn btn-secondary hidden">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search -->
+    <section class="card">
+      <h2>Search Courses</h2>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Search by exact title..." />
+        <button id="search-btn" class="btn btn-primary">Search</button>
+        <button id="clear-btn" class="btn btn-secondary">Clear</button>
+      </div>
+    </section>
+
+    <!-- Course Table -->
+    <section class="card">
+      <h2>All Courses <span id="course-count" class="badge">0</span></h2>
+      <div class="table-wrapper">
+        <table id="course-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Title</th>
+              <th>Duration (hrs)</th>
+              <th>Fee (₹)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="course-body">
+            <tr id="empty-row">
+              <td colspan="5" class="empty">No courses found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
